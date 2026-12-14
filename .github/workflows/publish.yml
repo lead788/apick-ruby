@@ -1,0 +1,25 @@
+name: publish
+
+# RubyGems Trusted Publishing(OIDC). rubygems.org 에서 이 저장소와 이 워크플로를 신뢰 게시자로 등록한 뒤
+# v* 태그를 푸시하면 게시됩니다. 로컬 gem push·API 토큰은 쓰지 않습니다.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      id-token: write
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - run: ruby -Ilib -Itest test/client_test.rb
+      - uses: rubygems/release-gem@v1
