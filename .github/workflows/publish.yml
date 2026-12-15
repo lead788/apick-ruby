@@ -23,3 +23,5 @@ jobs:
           ruby-version: '3.3'
       - run: ruby -Ilib -Itest test/client_test.rb
       - uses: rubygems/release-gem@v1
+        with:
+          owner: "258397"
