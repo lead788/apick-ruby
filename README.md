@@ -3,9 +3,9 @@
 [![ci](https://github.com/lead788/apick-ruby/actions/workflows/ci.yml/badge.svg)](https://github.com/lead788/apick-ruby/actions/workflows/ci.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-사업자 정보 조회, 신분증 진위확인, OCR, 웹페이지→Markdown 변환, 택배 조회, 등기 발급 등 **에이픽 RESTful API 220여 개**를 인증키만 넣어 호출하는 Ruby 클라이언트입니다. 표준 라이브러리(`net/http`)만 쓰며 외부 gem 의존성이 없습니다.
+사업자 정보 조회, 신분증 진위확인, OCR, 웹페이지→Markdown 변환, 택배 조회, 등기 발급 등 **에이픽 RESTful API 217개**를 인증키만 넣어 호출하는 Ruby 클라이언트입니다. 표준 라이브러리(`net/http`)만 쓰며 외부 gem 의존성이 없습니다.
 
-A dependency-free Ruby client for the **220+ APICK REST services**. It uses only the standard library (`net/http`).
+A dependency-free Ruby client for the **217 APICK REST services**. It uses only the standard library (`net/http`).
 
 - 인증키 발급 / Get a key: <https://apick.app>
 - 개발가이드 / API docs: <https://apick.app/dev_guide>
