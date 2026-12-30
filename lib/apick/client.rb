@@ -66,7 +66,7 @@ module Apick
       binary = definition[:output] == :binary
       url = @base_url + definition[:endpoint]
       headers = {
-        'Accept' => binary ? '*/*' : 'application/json',
+        'Accept' => binary || definition[:output] == :auto ? '*/*' : 'application/json',
         'Authorization' => "Bearer #{@api_key}",
         'User-Agent' => "apick-ruby/#{VERSION}"
       }
@@ -125,7 +125,7 @@ module Apick
       content_type = headers['content-type'].to_s.downcase
       json = content_type.include?('application/json') || content_type.include?('+json')
 
-      if binary && !json && ok
+      if (binary || definition[:output] == :auto) && !json && ok
         type = content_type.split(';').first.to_s.strip
         return BinaryResult.new(
           response[:body], type.empty? ? 'application/octet-stream' : type,
