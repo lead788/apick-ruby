@@ -136,7 +136,7 @@ class ClientTest < Minitest::Test
   end
 
   def test_unknown_service_and_table_size
-    assert Apick::SERVICES.size == 728
+    assert Apick::SERVICES.size == 730
     c = client(json({ 'data' => {} }))
     assert_raises(ArgumentError) { c.call('doesNotExist') }
     assert_empty @seen

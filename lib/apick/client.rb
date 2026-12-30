@@ -64,7 +64,15 @@ module Apick
       params, idempotency_key = split_options(params, options)
       definition = lookup(service)
       binary = definition[:output] == :binary
-      url = @base_url + definition[:endpoint]
+      params = (params || {}).dup
+      endpoint = definition[:endpoint].gsub(/\{([A-Za-z0-9_]+)\}/) do
+        name = Regexp.last_match(1)
+        value = (params.delete(name) || params.delete(name.to_sym)).to_s
+        raise ArgumentError, "#{name} is required and must be a plain identifier." unless value.match?(/\A[A-Za-z0-9_-]{1,128}\z/)
+
+        value
+      end
+      url = @base_url + endpoint
       headers = {
         'Accept' => binary || definition[:output] == :auto ? '*/*' : 'application/json',
         'Authorization' => "Bearer #{@api_key}",

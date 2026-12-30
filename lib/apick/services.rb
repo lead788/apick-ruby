@@ -48,8 +48,8 @@ module Apick
     court_auction_photos: { name: "courtAuctionPhotos", endpoint: "/rest/court_auction_photos", output: :json, method: :post, json: false, timeout: 30, filename: nil },
     court_auction_docs: { name: "courtAuctionDocs", endpoint: "/rest/court_auction_docs", output: :json, method: :post, json: false, timeout: 30, filename: nil },
     court_auction_docs_status: { name: "courtAuctionDocsStatus", endpoint: "/rest/court_auction_docs/status", output: :json, method: :post, json: false, timeout: 20, filename: nil },
-    court_auction_job: { name: "courtAuctionJob", endpoint: "/rest/court_auction_jobs", output: :json, method: :get, json: false, timeout: 20, filename: nil },
-    court_auction_job_file: { name: "courtAuctionJobFile", endpoint: "/rest/court_auction_jobs", output: :binary, method: :get, json: false, timeout: 120, filename: "court_auction_file" },
+    court_auction_job: { name: "courtAuctionJob", endpoint: "/rest/court_auction_jobs/{jobId}", output: :json, method: :get, json: false, timeout: 20, filename: nil },
+    court_auction_job_file: { name: "courtAuctionJobFile", endpoint: "/rest/court_auction_jobs/{jobId}/file", output: :binary, method: :get, json: false, timeout: 120, filename: "court_auction_file" },
     bid_notice: { name: "bidNotice", endpoint: "/rest/bid_notice", output: :json, method: :post, json: false, timeout: 45, filename: nil },
     bid_award: { name: "bidAward", endpoint: "/rest/bid_award", output: :json, method: :post, json: false, timeout: 45, filename: nil },
     dart_disclosure: { name: "dartDisclosure", endpoint: "/rest/dart_disclosure", output: :json, method: :post, json: false, timeout: 30, filename: nil },
@@ -731,5 +731,7 @@ module Apick
     llm_chat: { name: "llmChat", endpoint: "/rest/llm/chat", output: :json, method: :post, json: false, timeout: 620, filename: nil },
     llm_sessions: { name: "llmSessions", endpoint: "/rest/llm/sessions/create", output: :json, method: :post, json: false, timeout: 35, filename: nil },
     text_pronunciation: { name: "textPronunciation", endpoint: "/rest/llm/text_pronunciation", output: :json, method: :post, json: false, timeout: 140, filename: nil },
+    image_batch_status: { name: "imageBatchStatus", endpoint: "/rest/image-generation/jobs/{job_id}", output: :json, method: :get, json: false, timeout: 35, filename: nil },
+    image_batch_result: { name: "imageBatchResult", endpoint: "/rest/image-generation/jobs/{job_id}/images/{index}", output: :auto, method: :get, json: false, timeout: 35, filename: "image_batch_result" },
   }.freeze
 end
