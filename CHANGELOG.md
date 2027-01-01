@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2 (2027-01-01)
+
+- 금융 지표 상품 16개를 추가하고 폐지된 암호화폐 시세·주유소 가격 조회를 뺐습니다(총 756개).
+- Added 16 financial indicator services and removed retired crypto market and fuel price calls (756 total).
+
 ## 1.1.1 (2026-12-31)
 
 - 이미지 일괄 생성의 상태·결과 조회를 추가했습니다(총 730개).
